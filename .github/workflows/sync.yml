@@ -1,0 +1,16 @@
+name: Sync fixes to Games sheet
+on:
+  release:
+    types: [published, edited, released, prereleased]
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Games Fixes Sync
+        run: |
+          echo "Tinatawag ang sync web app..."
+          curl -sS -L "${{ secrets.SYNC_URL }}?token=${{ secrets.SYNC_TOKEN }}"
+          echo ""
+          echo "Tapos."
